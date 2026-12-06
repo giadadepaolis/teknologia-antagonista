@@ -24,4 +24,4 @@ app/data/.metadata_cache.json
 Thumbs.db
 
 #photo
-.jpeg
+*.jpeg
