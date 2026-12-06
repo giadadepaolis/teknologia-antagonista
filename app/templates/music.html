@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="music-feed">
+  {% for item in items %}
+  <article class="music-card">
+    <header class="music-card__header">
+      <h2 class="music-card__title">{{ item.title }}</h2>
+      <p class="music-card__meta">
+        {% if item.artist %}{{ item.artist }}{% endif %}
+        {% if item.artist and item.year %} • {% endif %}
+        {% if item.year %}{{ item.year }}{% endif %}
+      </p>
+    </header>
+
+    <div class="music-card__media">
+      {% if item.cover %}
+      <img
+        src="{{ item.cover }}"
+        alt="{{ item.title }}"
+        class="music-card__cover"
+        loading="lazy"
+      >
+      {% else %}
+      <div class="music-card__cover-placeholder"></div>
+      {% endif %}
+
+      <div class="music-card__player-overlay">
+        {% if item.embed_html %}
+          {{ item.embed_html | safe }}
+        {% else %}
+          <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="music-card__fallback-btn">
+            Ascolta su {{ item.source }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

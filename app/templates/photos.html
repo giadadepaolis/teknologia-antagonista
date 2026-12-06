@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="photos-feed">
+  {% for item in items %}
+  <article class="photo-card">
+    <header class="photo-card__header">
+      <h2 class="photo-card__title">{{ item.title }}</h2>
+      {% if item.info %}
+      <p class="photo-card__info">{{ item.info }}</p>
+      {% endif %}
+    </header>
+
+    <div class="photo-card__media">
+      <img
+        src="{{ url_for('static', filename=item.image) }}"
+        alt="{{ item.title }}"
+        class="photo-card__image"
+        loading="lazy"
+      >
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

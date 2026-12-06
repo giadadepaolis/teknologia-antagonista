@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="articles-feed">
+  {% for item in items %}
+  <article class="article-card">
+    <header class="article-card__header">
+      <div class="article-card__top-row">
+        <h2 class="article-card__title">{{ item.title }}</h2>
+        <a
+          href="{{ item.url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="article-card__source-badge"
+        >
+          {{ item.source or 'Fonte originale' }} ↗
+        </a>
+      </div>
+
+      {% if item.date %}
+      <p class="article-card__meta">{{ item.date }}</p>
+      {% endif %}
+    </header>
+
+    {% if item.image %}
+    <div class="article-card__media">
+      <img
+        src="{{ item.image }}"
+        alt="{{ item.title }}"
+        class="article-card__image"
+        loading="lazy"
+      >
+    </div>
+    {% endif %}
+
+    <div class="article-card__body">
+      {% for paragraph in item.paragraphs %}
+      <p class="article-card__paragraph">{{ paragraph }}</p>
+      {% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

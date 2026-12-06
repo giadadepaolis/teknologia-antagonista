@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Teknologia Antagonista{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero__box">
+    <h1 class="hero__title">Teknologia Antagonista</h1>
+    <p class="hero__subtitle">Suoni, letture e visioni in ordine sparso</p>
+  </div>
+</section>
+
+<section class="random-feed" aria-label="Esplora contenuti casuali">
+  {% for card in cards %}
+  <a href="{{ card.section_slug }}" class="random-card">
+    <div class="random-card__media">
+      {% if card.section == 'Foto' and card.image %}
+        <img
+          src="{{ url_for('static', filename=card.image) }}"
+          alt="{{ card.title }}"
+          class="random-card__img"
+          loading="lazy"
+        >
+      {% elif card.cover %}
+        <img
+          src="{{ card.cover }}"
+          alt="{{ card.title }}"
+          class="random-card__img"
+          loading="lazy"
+        >
+      {% elif card.image %}
+        <img
+          src="{{ card.image }}"
+          alt="{{ card.title }}"
+          class="random-card__img"
+          loading="lazy"
+        >
+      {% else %}
+        <div class="random-card__placeholder">
+          <span>{{ card.section }}</span>
+        </div>
+      {% endif %}
+
+      <span class="random-card__badge">{{ card.section }}</span>
+    </div>
+
+    <div class="random-card__body">
+      <h2 class="random-card__title">{{ card.title }}</h2>
+
+      {% if card.section == 'Musica' and (card.artist or card.year) %}
+        <p class="random-card__meta">
+          {% if card.artist %}{{ card.artist }}{% endif %}
+          {% if card.artist and card.year %} • {% endif %}
+          {% if card.year %}{{ card.year }}{% endif %}
+        </p>
+      {% elif card.section == 'Articoli' and card.source %}
+        <p class="random-card__meta">{{ card.source }}</p>
+      {% elif card.section == 'Foto' and card.info %}
+        <p class="random-card__meta">{{ card.info }}</p>
+      {% endif %}
+    </div>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+# Byte-compiled / cache di Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Ambienti virtuali e file d'ambiente
+.venv/
+venv/
+ENV/
+.env
+.env.*
+
+# Cache metadati generata a runtime
+app/data/.metadata_cache.json
+.metadata_cache.json
+
+# Impostazioni locali dell'editor e file di sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,447 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #f3f4f8;
+  background-color: #0b0b0e;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sfondo fisso a schermo intero + velo scuro per garantire contrasto */
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url("../img/widget.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.site-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 8, 12, 0.72) 0%,
+    rgba(8, 8, 12, 0.84) 45%,
+    rgba(8, 8, 12, 0.94) 100%
+  );
+}
+
+/* Navbar mobile-first */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(10, 10, 14, 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.site-nav {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.site-nav__brand {
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.site-nav__link {
+  color: #d2d6e0;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.site-nav__link:hover,
+.site-nav__link.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.site-main {
+  padding-bottom: 3rem;
+}
+
+/* Hero Home con titolo ben leggibile */
+.hero {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2.25rem 1rem 1.25rem;
+  text-align: center;
+}
+
+.hero__box {
+  display: inline-block;
+  padding: 1.25rem 1.5rem;
+  background: rgba(12, 12, 16, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.hero__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 6vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+}
+
+.hero__subtitle {
+  margin: 0.55rem 0 0;
+  font-size: 0.95rem;
+  color: #cfd4e2;
+}
+
+/* Feed cards casuali nella Home */
+.random-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 1rem;
+}
+
+.random-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(15, 15, 20, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.random-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.random-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #121217;
+  overflow: hidden;
+}
+
+.random-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.random-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1b1c24, #101116);
+  color: #8f96a8;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.random-card__badge {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.28rem 0.65rem;
+  background: rgba(10, 10, 14, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.random-card__body {
+  padding: 0.95rem 1rem 1.05rem;
+}
+
+.random-card__title {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.random-card__meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.86rem;
+  color: #b8bcc8;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ==================== SEZIONE MUSICA ==================== */
+.music-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.music-card {
+  background: rgba(15, 15, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+.music-card__header {
+  padding: 1rem 1rem 0.75rem;
+}
+
+.music-card__title {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.music-card__meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: #b8bcc8;
+}
+
+.music-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #111;
+  overflow: hidden;
+}
+
+.music-card__cover,
+.music-card__cover-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.music-card__player-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.75rem;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.25) 55%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+}
+
+.music-card__player-overlay iframe {
+  width: 100% !important;
+  max-height: 166px;
+  border: none;
+  border-radius: 10px;
+}
+
+.music-card__fallback-btn {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+/* ==================== SEZIONE ARTICOLI ==================== */
+.articles-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.article-card {
+  background: rgba(15, 15, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+.article-card__header {
+  padding: 1.15rem 1.1rem 0.85rem;
+}
+
+.article-card__top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.article-card__title {
+  margin: 0;
+  flex: 1 1 240px;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.article-card__source-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.65rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #f2f4f8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.article-card__source-badge:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.article-card__meta {
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+  color: #b8bcc8;
+}
+
+.article-card__media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #111;
+  overflow: hidden;
+}
+
+.article-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.article-card__body {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.article-card__paragraph {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #e6e8ef;
+}
+
+/* ==================== SEZIONE FOTO ==================== */
+.photos-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.photo-card {
+  background: rgba(15, 15, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+.photo-card__header {
+  padding: 1.1rem 1.1rem 0.9rem;
+}
+
+.photo-card__title {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.photo-card__info {
+  margin: 0.45rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #cfd4e0;
+}
+
+.photo-card__media {
+  width: 100%;
+  background: #111;
+  overflow: hidden;
+}
+
+.photo-card__image {
+  width: 100%;
+  height: auto;
+  display: block;
+}

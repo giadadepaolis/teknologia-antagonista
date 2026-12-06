@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Teknologia Antagonista{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="site-bg" aria-hidden="true"></div>
+  <div class="site-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Navigazione principale">
+      <a href="{{ url_for('main.index') }}" class="site-nav__brand">TA</a>
+      <div class="site-nav__links">
+        <a
+          href="{{ url_for('main.musica') }}"
+          class="site-nav__link {% if request.path == '/musica' %}is-active{% endif %}"
+        >Musica</a>
+        <a
+          href="{{ url_for('main.articoli') }}"
+          class="site-nav__link {% if request.path == '/articoli' %}is-active{% endif %}"
+        >Articoli</a>
+        <a
+          href="{{ url_for('main.foto') }}"
+          class="site-nav__link {% if request.path == '/foto' %}is-active{% endif %}"
+        >Foto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
