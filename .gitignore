@@ -22,3 +22,6 @@ app/data/.metadata_cache.json
 .idea/
 .DS_Store
 Thumbs.db
+
+#photo
+.jpeg
